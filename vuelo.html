@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a">
+<title>Control de vuelo · Bruno De Cruz</title><meta name="description" content="Cuando falla un rotor, el dron empieza a caer. ¿Cómo podemos reducir esa caída mientras recupera el control?">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-project="1" class="story" id="inicio">
+<div id="portfolio">
+<header>
+<a class="brand" href="index.html" aria-label="Bruno De Cruz, inicio"><svg id="mark" viewBox="-22 -22 44 44" aria-hidden="true"></svg><span>Bruno De Cruz</span></a>
+<nav aria-label="Principal"><a href="index.html#vuelo"><i data-i="prev"></i> Proyectos</a><a href="index.html#sobre-mi" class="wide">Sobre mí</a><button class="contact" data-mail>Contacto <i data-i="out"></i></button></nav>
+</header>
+<main>
+<div class="visual"><canvas id="scene" aria-hidden="true"></canvas>
+<button id="touch" aria-label="Abrir proyecto"></button>
+<div class="tools"><button class="icon" id="full" aria-label="Ampliar figura" title="Ampliar figura"><i data-i="expand"></i></button></div>
+<button id="label"></button></div>
+<div class="copy" aria-live="polite"><div class="enter"><div class="eyebrow">Aprendizaje por refuerzo</div><h1 class="">Control<br><span class="gap"></span>de vuelo<span class="point"></span></h1><p>Cuando falla un rotor, el dron empieza a caer. ¿Cómo podemos reducir esa caída mientras recupera el control?</p><a class="cta" href="#arquitectura">Ver arquitectura <i data-i="down"></i></a></div></div>
+</main>
+<div class="caseid"><a href="cropilot.html" aria-label="Proyecto anterior"><i data-i="prev"></i> Anterior</a><span>UdeSA · 2026</span><a href="anomalias.html" aria-label="Proyecto siguiente">Siguiente <i data-i="next"></i></a></div>
+<dialog aria-labelledby="headline"><button id="close" class="icon" aria-label="Cerrar"><i data-i="close"></i></button><div id="inside"></div></dialog>
+</div>
+<article class="case">
+<section class="architecture surround" id="arquitectura" aria-labelledby="architecture-title">
+<div class="section-intro">
+<div><p class="chap">Arquitectura</p><h2 id="architecture-title">Corregir el empuje<span>.</span></h2></div>
+<p>El controlador de Chen calcula cuatro órdenes. Un Transformer las ajusta durante todo el vuelo. Si el dron sigue cayendo, una segunda política puede sumar empuje.</p>
+</div>
+<div class="arch-nav"><span class="tipline"><i data-i="click"></i>Elegí una etapa para ver cómo funciona.</span></div>
+<div class="diagram">
+  <div id="network"></div>
+  <div class="explain">
+    <div class="segment"><span id="stepidx"></span><h3 id="stephead"></h3></div>
+    <p id="stepdesc" aria-live="polite"></p>
+    <div class="arrows"><button class="icon" id="stepback" aria-label="Etapa anterior"><i data-i="prev"></i></button><button class="icon" id="stepnext" aria-label="Etapa siguiente"><i data-i="next"></i></button></div>
+  </div>
+</div></section>
+<section class="chapters surround" aria-labelledby="learn">
+  <div class="narrative"><p class="chap">El proyecto</p><h2 id="learn">Cuándo intervenir<span>.</span></h2>
+    <p>Si el dron está por debajo de su objetivo, una sola medición de altura dice poco. Podría seguir cayendo o estar en plena recuperación. Por eso le dimos al corrector cuatro lecturas de los últimos 200 milisegundos.</p><h3>Mi aporte</h3><p>Trabajé con Andrés Bravo y Joaquín Cadeiras en el simulador. Integré el controlador de referencia y comparé redes para corregir sus órdenes. Probamos cuatro maniobras, desde sostener la posición hasta descender con la falla en curso.</p><h3>10,2 cm menos de caída</h3><p>En los 976 vuelos con cinco segundos de registro para las siete variantes, la caída máxima media pasó de 54,8 cm con Chen a 46,5 cm con el Transformer y 44,6 cm con el sistema completo. Son resultados de simulación.</p>
+    </div>
+  <div class="demo"><div class="demo-top">Los primeros cuatro segundos</div><p>El objetivo era sostener 3 m. A los 1,415 s un rotor perdió el 70 % de su empuje.</p><div id="example"></div><p class="caption">Un vuelo de la simulación con Chen y el Transformer. La curva muestra la altura registrada cada 20 ms.</p></div>
+</section>
+<a class="nextcase surround" href="anomalias.html"><canvas width="580" height="416" id="nextpreview"></canvas><div><small>Siguiente proyecto</small><div class="nextname">Detección de anomalías <i data-i="next"></i></div></div></a>
+</article>
+
+<div class="end surround">
+  <a class="endname" href="mailto:brunodecruz.05@gmail.com">Escribime <i data-i="out"></i></a>
+  <div class="social">
+    <a target="_blank" rel="noopener" href="https://github.com/BrunoDC-dev">GitHub <i data-i="out"></i></a>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/bruno-de-cruz/">LinkedIn <i data-i="out"></i></a>
+    <a href="#inicio" class="icon" aria-label="Volver arriba"><i data-i="up"></i></a>
+  </div>
+</div>
+<noscript>Activá JavaScript para explorar los modelos tridimensionales.</noscript>
+<script src="/assets/particulas.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/casos.js"></script>
+</body></html>

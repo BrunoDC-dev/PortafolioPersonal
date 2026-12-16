@@ -1,21 +1,55 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Bruno De Cruz, AI & Data Builder. Small useful systems from real problems."
-    />
-    <meta name="theme-color" content="#f6f4ee" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Bruno De Cruz | AI & Data Builder</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a">
+<title>Bruno De Cruz · IA y ciencia de datos</title><meta name="description" content="Proyectos de Bruno De Cruz en robótica, visión por computadora y ciencia de datos. Buenos Aires, Argentina.">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/bio.css">
+</head>
+<body data-project="0" class="front" id="inicio">
+<div id="portfolio">
+<header>
+<a class="brand" href="index.html" aria-label="Bruno De Cruz, inicio"><svg id="mark" viewBox="-22 -22 44 44" aria-hidden="true"></svg><span>Bruno De Cruz</span></a>
+<nav aria-label="Principal"><a href="#sobre-mi">Sobre mí</a><a class="wide" target="_blank" rel="noopener" href="https://github.com/BrunoDC-dev">GitHub <i data-i="out"></i></a><a class="wide" target="_blank" rel="noopener" href="https://www.linkedin.com/in/bruno-de-cruz/">LinkedIn <i data-i="out"></i></a><button class="contact" data-mail>Contacto <i data-i="out"></i></button></nav>
+</header>
+<main>
+<div class="visual"><canvas id="scene" aria-hidden="true"></canvas>
+<button id="touch" aria-label="Abrir proyecto"></button>
+<div class="tools"><button class="icon" id="full" aria-label="Ampliar figura" title="Ampliar figura"><i data-i="expand"></i></button></div>
+<button id="label"></button></div>
+<div class="copy" aria-live="polite"></div>
+</main>
+<footer><div class="row" role="group" aria-label="Elegí un proyecto"></div><div class="deck"><button class="prev icon" aria-label="Proyecto anterior"><i data-i="prev"></i></button><button class="next icon" aria-label="Proyecto siguiente"><i data-i="next"></i></button></div></footer>
+<dialog aria-labelledby="headline"><button id="close" class="icon" aria-label="Cerrar"><i data-i="close"></i></button><div id="inside"></div></dialog>
+</div>
+<section id="sobre-mi" aria-labelledby="about-title" class="about surround">
+  <div class="intro-me">
+    <h2 id="about-title">Sobre mí<span>.</span></h2>
+    <p>Soy Bruno, de Buenos Aires. Me gusta aprender con otros y encontrar una forma simple de explicar algo difícil. Mis charlas favoritas arrancan con un «¿Se podrá hacer esto?» y terminan con la compu abierta.</p>
+  </div>
+  <figure class="portrait">
+    <canvas id="perfil" width="1400" height="1400" role="img" aria-label="Retrato de Bruno De Cruz en blanco y negro con partículas doradas"></canvas>
+  </figure>
+  <div class="relato">
+    <p>Me intriga que dos personas puedan pedir lo mismo con palabras completamente distintas. En 2022, cuando arranqué como desarrollador web en Decreditos, trabajé en dos chatbots y empecé a preguntarme cómo enseñarle eso a una máquina.</p>
+    <p>Desde 2023 estudio <strong>Ingeniería en Inteligencia Artificial en la Universidad de San Andrés</strong>. Una de las cosas que más disfruté de la facu fue ser ayudante. A veces creía que tenía clarísimo un tema hasta que alguien me pedía un ejemplo. Ahí era cuando más aprendía.</p>
+    <p>Me gustan los proyectos que me hacen conectar cosas que aprendí por separado. Con mis compañeros combinamos visión por computadora y procesamiento del lenguaje natural (NLP) para intentar traducir al español videos en <a href="senas.html">Lengua de Señas Argentina</a>.</p>
+    <p>Trabajo como <strong>Data Scientist en Mercado Libre</strong>, donde desarrollamos modelos para proteger millones de cuentas. Cuando pienso en cómo prevenir el fraude, me importa tanto detectar un acceso indebido como evitar que te frenemos una compra que sí hiciste vos.</p>
+    <p>Hoy estoy construyendo <a class="kairum" target="_blank" rel="noopener" href="https://kairum.com.ar/">KAIRUM<i data-i="out"></i></a>, una plataforma que ayuda a las marcas a entender cuándo las recomiendan los asistentes de IA, cómo las describen y qué fuentes citan.</p>
+  </div>
+</section>
+
+<div class="end surround">
+  <a class="endname" href="mailto:brunodecruz.05@gmail.com">Escribime <i data-i="out"></i></a>
+  <div class="social">
+    <a target="_blank" rel="noopener" href="https://github.com/BrunoDC-dev">GitHub <i data-i="out"></i></a>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/bruno-de-cruz/">LinkedIn <i data-i="out"></i></a>
+    <a href="#inicio" class="icon" aria-label="Volver arriba"><i data-i="up"></i></a>
+  </div>
+</div>
+<noscript>Activá JavaScript para explorar los modelos tridimensionales.</noscript>
+<script src="/assets/particulas.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/perfil.js"></script>
+</body></html>

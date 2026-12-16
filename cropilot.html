@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a">
+<title>Cropilot · Bruno De Cruz</title><meta name="description" content="¿Cuánta agua puede faltar si agregamos trigo entre dos cultivos de verano? Comparamos rotaciones con datos meteorológicos de la NASA y suelos de Pergamino.">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-project="5" class="story" id="inicio">
+<div id="portfolio">
+<header>
+<a class="brand" href="index.html" aria-label="Bruno De Cruz, inicio"><svg id="mark" viewBox="-22 -22 44 44" aria-hidden="true"></svg><span>Bruno De Cruz</span></a>
+<nav aria-label="Principal"><a href="index.html#cropilot"><i data-i="prev"></i> Proyectos</a><a href="index.html#sobre-mi" class="wide">Sobre mí</a><button class="contact" data-mail>Contacto <i data-i="out"></i></button></nav>
+</header>
+<main>
+<div class="visual"><canvas id="scene" aria-hidden="true"></canvas>
+<button id="touch" aria-label="Abrir proyecto"></button>
+<div class="tools"><button class="icon" id="full" aria-label="Ampliar figura" title="Ampliar figura"><i data-i="expand"></i></button></div>
+<button id="label"></button></div>
+<div class="copy" aria-live="polite"><div class="enter"><div class="eyebrow">NASA Space Apps Challenge</div><h1 class="">Cropilot<span class="point"></span></h1><p>¿Cuánta agua puede faltar si agregamos trigo entre dos cultivos de verano? Comparamos rotaciones con datos meteorológicos de la NASA y suelos de Pergamino.</p><a class="cta" href="#arquitectura">Ver arquitectura <i data-i="down"></i></a></div></div>
+</main>
+<div class="caseid"><a href="pitch-dynamics.html" aria-label="Proyecto anterior"><i data-i="prev"></i> Anterior</a><span>Pergamino · 2026</span><a href="vuelo.html" aria-label="Proyecto siguiente">Siguiente <i data-i="next"></i></a></div>
+<dialog aria-labelledby="headline"><button id="close" class="icon" aria-label="Cerrar"><i data-i="close"></i></button><div id="inside"></div></dialog>
+</div>
+<article class="case">
+<section class="architecture surround" id="arquitectura" aria-labelledby="architecture-title">
+<div class="section-intro">
+<div><p class="chap">Arquitectura</p><h2 id="architecture-title">El agua de un día al otro<span>.</span></h2></div>
+<p>El simulador calcula cuánta agua entra, cuánta consume el cultivo y cuánta queda en el suelo. Al cambiar de campaña, conserva la reserva del día anterior.</p>
+</div>
+<div class="arch-nav"><span class="tipline"><i data-i="click"></i>Elegí una etapa para ver cómo funciona.</span></div>
+<div class="diagram">
+  <div id="network"></div>
+  <div class="explain">
+    <div class="segment"><span id="stepidx"></span><h3 id="stephead"></h3></div>
+    <p id="stepdesc" aria-live="polite"></p>
+    <div class="arrows"><button class="icon" id="stepback" aria-label="Etapa anterior"><i data-i="prev"></i></button><button class="icon" id="stepnext" aria-label="Etapa siguiente"><i data-i="next"></i></button></div>
+  </div>
+</div></section>
+<section class="chapters surround" aria-labelledby="learn">
+  <div class="narrative"><p class="chap">El proyecto</p><h2 id="learn">Tres rotaciones bajo la misma lluvia<span>.</span></h2>
+    <p>Dos rotaciones pueden recibir la misma lluvia y llegar a la siembra con reservas distintas. Para compararlas repetimos el mismo período meteorológico con tres secuencias de cultivos.</p><h3>Mi aporte</h3><p>Desarrollé modelos de humedad y escenarios de rotación con el equipo de Cropilot. Integré información de NASA POWER y estimaciones del suelo. También trabajé en cómo consultar los resultados desde el producto.</p><h3>1.170 simulaciones históricas</h3><p>Combinamos 702 escenarios de suelo y agua inicial con 468 variantes adicionales de fechas de siembra. Los períodos se superponen. Los resultados permiten explorar hipótesis y queda pendiente la validación en campo.</p>
+    <a class="resource" target="_blank" rel="noopener" href="https://github.com/HomoSapiens-NASA-Challenge/cropilot/blob/main/docs/water-strategies.md">Modelo y escenarios en GitHub <i data-i="out"></i></a></div>
+  <div class="demo"><div class="demo-top">Tres rotaciones en Pergamino</div><p>Elegí un período de tres campañas. Las barras muestran cuántos milímetros de demanda de agua del cultivo quedaron sin cubrir.</p><div id="example"></div><p class="caption">39 períodos históricos con 1 m de suelo, 50 % de agua inicial y siembras sin desplazamiento. Un déficit menor no garantiza mayor rendimiento.</p></div>
+</section>
+<a class="nextcase surround" href="vuelo.html"><canvas width="580" height="416" id="nextpreview"></canvas><div><small>Siguiente proyecto</small><div class="nextname">Control de vuelo <i data-i="next"></i></div></div></a>
+</article>
+
+<div class="end surround">
+  <a class="endname" href="mailto:brunodecruz.05@gmail.com">Escribime <i data-i="out"></i></a>
+  <div class="social">
+    <a target="_blank" rel="noopener" href="https://github.com/BrunoDC-dev">GitHub <i data-i="out"></i></a>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/bruno-de-cruz/">LinkedIn <i data-i="out"></i></a>
+    <a href="#inicio" class="icon" aria-label="Volver arriba"><i data-i="up"></i></a>
+  </div>
+</div>
+<noscript>Activá JavaScript para explorar los modelos tridimensionales.</noscript>
+<script src="/assets/particulas.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/casos.js"></script>
+</body></html>

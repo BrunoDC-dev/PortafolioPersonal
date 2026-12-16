@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a">
+<title>Pitch Dynamics · Bruno De Cruz</title><meta name="description" content="Cuando la pelota desaparece del seguimiento, ¿quién la tiene? Estimamos la posesión cuadro a cuadro en un partido entre Barcelona y Athletic.">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-project="4" class="story" id="inicio">
+<div id="portfolio">
+<header>
+<a class="brand" href="index.html" aria-label="Bruno De Cruz, inicio"><svg id="mark" viewBox="-22 -22 44 44" aria-hidden="true"></svg><span>Bruno De Cruz</span></a>
+<nav aria-label="Principal"><a href="index.html#posesion"><i data-i="prev"></i> Proyectos</a><a href="index.html#sobre-mi" class="wide">Sobre mí</a><button class="contact" data-mail>Contacto <i data-i="out"></i></button></nav>
+</header>
+<main>
+<div class="visual"><canvas id="scene" aria-hidden="true"></canvas>
+<button id="touch" aria-label="Abrir proyecto"></button>
+<div class="tools"><button class="icon" id="full" aria-label="Ampliar figura" title="Ampliar figura"><i data-i="expand"></i></button></div>
+<button id="label"></button></div>
+<div class="copy" aria-live="polite"><div class="enter"><div class="eyebrow">Aprendizaje automático · Fútbol</div><h1 class="">Pitch<br><span class="gap"></span>Dynamics<span class="point"></span></h1><p>Cuando la pelota desaparece del seguimiento, ¿quién la tiene? Estimamos la posesión cuadro a cuadro en un partido entre Barcelona y Athletic.</p><a class="cta" href="#arquitectura">Ver arquitectura <i data-i="down"></i></a></div></div>
+</main>
+<div class="caseid"><a href="senas.html" aria-label="Proyecto anterior"><i data-i="prev"></i> Anterior</a><span>More Than a Hack · 2026</span><a href="cropilot.html" aria-label="Proyecto siguiente">Siguiente <i data-i="next"></i></a></div>
+<dialog aria-labelledby="headline"><button id="close" class="icon" aria-label="Cerrar"><i data-i="close"></i></button><div id="inside"></div></dialog>
+</div>
+<article class="case">
+<section class="architecture surround" id="arquitectura" aria-labelledby="architecture-title">
+<div class="section-intro">
+<div><p class="chap">Arquitectura</p><h2 id="architecture-title">Seguir la posesión<span>.</span></h2></div>
+<p>Un modelo de árboles y una red temporal leen las mismas jugadas. Después, Viterbi compara secuencias enteras para evitar cambios de posesión improbables.</p>
+</div>
+<div class="arch-nav"><span class="tipline"><i data-i="click"></i>Elegí una etapa para ver cómo funciona.</span></div>
+<div class="diagram">
+  <div id="network"></div>
+  <div class="explain">
+    <div class="segment"><span id="stepidx"></span><h3 id="stephead"></h3></div>
+    <p id="stepdesc" aria-live="polite"></p>
+    <div class="arrows"><button class="icon" id="stepback" aria-label="Etapa anterior"><i data-i="prev"></i></button><button class="icon" id="stepnext" aria-label="Etapa siguiente"><i data-i="next"></i></button></div>
+  </div>
+</div></section>
+<section class="chapters surround" aria-labelledby="learn">
+  <div class="narrative"><p class="chap">El proyecto</p><h2 id="learn">Cuando falta la pelota<span>.</span></h2>
+    <p>El jugador más cercano no siempre tiene el control. En un pase, el balón se puede alejar de su equipo sin que el rival lo recupere. Por eso usamos también las distancias, las velocidades y el movimiento colectivo.</p><h3>Mi aporte</h3><p>Desarrollé e integré la versión híbrida del equipo, empaqueté los pesos y preparé la inferencia en CPU. Para entrenarla usamos cinco partidos de desarrollo de DFL y tres de Metrica.</p><h3>199.319 cuadros</h3><p>Para cada cuadro elegimos entre local, visitante o juego detenido. Los intervalos fuera de los dos tiempos llevan una etiqueta aparte. Los 199.319 cuadros miden el alcance del trabajo, no el porcentaje de aciertos.</p>
+    <a class="resource" target="_blank" rel="noopener" href="https://github.com/metrica-sports/more-than-a-hack-2027">Ver el desafío <i data-i="out"></i></a></div>
+  <div class="demo"><div class="demo-top">Una decisión cuadro a cuadro</div><p>En el cuadro 7, el local es la opción más probable si miramos ese instante solo. ¿Qué cambia al considerar la secuencia?</p><div id="example"></div><p class="caption">Prueba sintética del repositorio, con 120 cuadros. Viterbi mantuvo «juego detenido» en toda esta secuencia. No es una jugada del partido.</p></div>
+</section>
+<a class="nextcase surround" href="cropilot.html"><canvas width="580" height="416" id="nextpreview"></canvas><div><small>Siguiente proyecto</small><div class="nextname">Cropilot <i data-i="next"></i></div></div></a>
+</article>
+
+<div class="end surround">
+  <a class="endname" href="mailto:brunodecruz.05@gmail.com">Escribime <i data-i="out"></i></a>
+  <div class="social">
+    <a target="_blank" rel="noopener" href="https://github.com/BrunoDC-dev">GitHub <i data-i="out"></i></a>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/bruno-de-cruz/">LinkedIn <i data-i="out"></i></a>
+    <a href="#inicio" class="icon" aria-label="Volver arriba"><i data-i="up"></i></a>
+  </div>
+</div>
+<noscript>Activá JavaScript para explorar los modelos tridimensionales.</noscript>
+<script src="/assets/particulas.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/casos.js"></script>
+</body></html>
