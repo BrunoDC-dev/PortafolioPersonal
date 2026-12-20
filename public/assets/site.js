@@ -147,6 +147,12 @@ const items=[
  {id:'posesion',name:'Pitch Dynamics',shape:'Pelota de fútbol',cat:'Aprendizaje automático · Fútbol',title:'Pitch<br>Dynamics',desc:'Cuando la pelota sale de vista, ¿quién la tiene? Estimamos la posesión a partir de los movimientos de los jugadores del Barcelona y el Athletic.',val:'199.319',what:'cuadros de video analizados'},
  {id:'cropilot',name:'Cropilot',shape:'Tierra y órbita',cat:'NASA Space Apps Challenge',title:'Cropilot',desc:'¿En qué etapa de un cultivo puede faltar agua? Con datos de la NASA y de suelos locales, comparamos rotaciones y fechas de siembra en Pergamino.',val:'1.170',what:'simulaciones históricas para tres rotaciones de cultivos'}
 ];
+const localize = portfolioLocale.t;
+for (const item of items) {
+ for (const key of ['name','shape','cat','title','desc','val','what']) {
+   if (item[key]) item[key] = localize(item[key]);
+ }
+}
 const page=Number(document.body.dataset.project);const routes=['index','vuelo','anomalias','senas','pitch-dynamics','cropilot'];
 const glyph={down:'M12 2.5V21m-7-7 7 7 7-7',up:'M12 21V3m-7 7 7-7 7 7',click:'m8 8 12 5-5 2-2 5-5-12M5 5l-2-2m5 1V1m-4 7H1m10-3 2-2M5 11l-2 2',out:'M5 19 19 5M5 5h14v14',next:'M2.5 12H21m-8-8 8 8-8 8',prev:'M21.5 12H3m8-8-8 8 8 8',close:'m5 5 14 14M5 19 19 5',play:'M6 3l14 9-14 9z',pause:'M8 4v16M16 4v16',expand:'M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7',shrink:'M9 3v6H3m18 0h-6V3m0 18v-6h6m-18 0h6v6',rotate:'M5 16c-5-2-5-6 0-8 9-4 18 1 17 4-.4 3-5 5-10 5H9m3-3-3 3 3 3',copy:'M7 7h14v14H7zM3 16V3h13'};
 const icon=name=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyph[name]+'"/></svg>';
@@ -199,21 +205,21 @@ function chrome(){
  root.classList.toggle('detail',!!selected);root.classList.toggle('zoom',zoom);
  for(let el of $$('.row button')){if(+el.dataset.go===to)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')}
  let has=selected||zoom;
- let txt=has?(page||zoom?'Arrastrá para girar':'Ver proyecto'):to?items[to].name:'Explorar la figura';
- if(!has&&!to)txt=matchMedia('(pointer:fine)').matches?'Explorar en 3D':'Tocá para explorar';
+ let txt=has?(page||zoom?localize('Arrastrá para girar'):localize('Ver proyecto')):to?items[to].name:localize('Explorar la figura');
+ if(!has&&!to)txt=matchMedia('(pointer:fine)').matches?localize('Explorar en 3D'):localize('Tocá para explorar');
  label.innerHTML=has?icon('rotate')+'<span>'+txt+'</span>':'<span class="spin"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" opacity=".32" fill="none" stroke-width="1.6"/><circle id="ring" transform="rotate(-90 10 10)" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-dasharray="50.266" stroke-dashoffset="50.266" stroke-linecap="round"/></svg></span><span>'+txt+'</span>'+icon('out');
- if(selected&&!page&&!zoom){label.innerHTML=icon('out')+'<span>Ver proyecto</span>';stage.ariaLabel=label.ariaLabel='Abrir proyecto '+items[selected].name}else {label.ariaLabel=has?'Volver a la orientación inicial':to?'Ver '+specs(to):'Explorar proyectos';
- stage.ariaLabel=has?'Girar '+items[to].shape+' o tocar para volver a la orientación inicial':to?'Ver proyecto '+specs(to):'Ver proyectos';}
+ if(selected&&!page&&!zoom){label.innerHTML=icon('out')+'<span>' + localize('Ver proyecto') + '</span>';stage.ariaLabel=label.ariaLabel=localize('Abrir proyecto ')+items[selected].name}else {label.ariaLabel=has?localize('Volver a la orientación inicial'):to?localize('Ver ')+specs(to):localize('Explorar proyectos');
+ stage.ariaLabel=has?localize('Girar ')+items[to].shape+localize(' o tocar para volver a la orientación inicial'):to?localize('Ver proyecto ')+specs(to):localize('Ver proyectos');}
  $('#full').innerHTML=icon(zoom?'shrink':'expand');
- $('#full').ariaLabel=$('#full').title=zoom?'Volver al portfolio':'Ampliar figura';
+ $('#full').ariaLabel=$('#full').title=zoom?localize('Volver al portfolio'):localize('Ampliar figura');
  if(row&&!wide.matches && row.scrollWidth>row.clientWidth){const active=$('.row [aria-current]');if(active)row.scrollLeft=active.offsetLeft-row.clientWidth/2+active.offsetWidth/2;else row.scrollLeft=0}
 }
 function text(){
  const p=items[selected];
- let extra=selected?'<div class="stat"><strong>'+p.val+'</strong><span>'+p.what+'</span></div><div class="actions"><a class="cta" id="more" href="'+routes[selected]+'.html">Ver proyecto '+icon('out')+'</a><button class="exit" data-home>'+icon('prev')+'Inicio</button></div>':'<button class="cta" id="start">Explorar proyectos '+icon('next')+'</button>';
+ let extra=selected?'<div class="stat"><strong>'+p.val+'</strong><span>'+p.what+'</span></div><div class="actions"><a class="cta" id="more" href="'+routes[selected]+'.html'+portfolioLocale.suffix+'">' + localize('Ver proyecto ') + icon('out')+'</a><button class="exit" data-home>'+icon('prev')+'Inicio</button></div>':'<button class="cta" id="start">' + localize('Explorar proyectos ') + icon('next')+'</button>';
  copy.innerHTML='<div class="enter"><div class="eyebrow">'+p.cat+'</div><h1 class="'+(selected===2?'long':'')+'">'+p.title.replace('<br>','<br><span class="gap"></span>')+'<span class="point"></span></h1><p>'+p.desc+'</p>'+extra+'</div>';
  if(selected){$('.exit').onclick=home}else $('#start').onclick=pick;
- document.title='Bruno De Cruz · '+(selected?p.name:'IA y ciencia de datos')
+ document.title='Bruno De Cruz · '+(selected?p.name:localize('IA y ciencia de datos'))
 }
 function neutral(){
  theta=tilt=goalX=goalY=fx=fy=show=glow=0;
@@ -236,7 +242,7 @@ function go(i,log=true){
 }
 function pick(){go(to||1)}
 function home(){go(0);window.scrollTo({top:0,behavior:'instant'})}
-function step(by){if(page){location.assign(routes[1+(page-1+by+5)%5]+'.html');return}go(to?1+(to-1+by+5)%5:by>0?1:5)}
+function step(by){if(page){location.assign(routes[1+(page-1+by+5)%5]+'.html'+portfolioLocale.suffix);return}go(to?1+(to-1+by+5)%5:by>0?1:5)}
 function expand(){zoom=!zoom;document.documentElement.classList.toggle('enlarged',zoom);if(zoom)window.scrollTo({top:0,behavior:'instant'});chrome();size();$('#full').focus({preventScroll:true})}
 function tick(ms){
  let delta=min(last?ms-last:16,116);
@@ -279,7 +285,7 @@ stage.onpointerup=e=>{
 stage.onpointercancel=()=>{start=null;held=false};
 stage.onpointerleave=()=>goalX=goalY=show=0;
 let moved=false;stage.addEventListener('pointerdown',()=>moved=false);stage.addEventListener('pointermove',()=>{if(start?.[5])moved=true});
-label.onclick=()=>{if(zoom||page){neutral();flash=reduced.matches?1:0}else if(selected){location.href=routes[selected]+'.html'}else pick()};stage.onclick=e=>{if(!moved||!e.detail)label.click()};
+label.onclick=()=>{if(zoom||page){neutral();flash=reduced.matches?1:0}else if(selected){location.href=routes[selected]+'.html'+portfolioLocale.suffix}else pick()};stage.onclick=e=>{if(!moved||!e.detail)label.click()};
 $('#full').onclick=expand;
 if(!page){row.innerHTML=items.slice(1).map((p,i)=>'<button data-go="'+(i+1)+'"><canvas width="168" height="140" aria-hidden="true"></canvas><span><small>0'+(i+1)+'</small>'+p.name+'</span></button>').join('');
 $$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
@@ -293,7 +299,7 @@ window.addEventListener('keydown',ev=>{
   if(zoom){theta-=dir*.18;paint()}else step(dir)
  }
 
- if(!zoom&&/^[0-5]$/.test(ev.key)){if(page)location.href=routes[+ev.key]+'.html';else go(+ev.key)}
+ if(!zoom&&/^[0-5]$/.test(ev.key)){if(page)location.href=routes[+ev.key]+'.html'+portfolioLocale.suffix;else go(+ev.key)}
 });
 function showPop(html){$('#inside').innerHTML=html;pop.showModal();pop.scrollTop=0;$('#close').focus({preventScroll:true})}
 $('#close').onclick=()=>pop.close();
@@ -302,8 +308,8 @@ const external=(url,txt)=>'<a target="_blank" rel="noopener" href="'+url+'">'+tx
 const links='<div class="dialog-links">'+external('https://github.com/BrunoDC-dev','GitHub')+external('https://www.linkedin.com/in/bruno-de-cruz/','LinkedIn')+'</div>';
 const email='brunodecruz.05@gmail.com';
 $('[data-mail]').onclick=()=>{
- showPop('<div class="tag">Contacto</div><h2 id="headline">Escribime</h2><a class="mail" href="mailto:'+email+'">'+email+' '+icon('out')+'</a><br><button class="cta copyemail">Copiar email '+icon('copy')+'</button>'+links);
- $('.copyemail').onclick=async e=>{let b=e.currentTarget,done=false;try{await navigator.clipboard.writeText(email);done=true}catch(err){let r=document.createRange();r.selectNodeContents($('.mail'));let s=getSelection();s.removeAllRanges();s.addRange(r);try{done=document.execCommand('copy')}catch{}} b.innerText=done?'Email copiado':'Seleccioná el email para copiar'}
+ showPop('<div class="tag">' + localize('Contacto') + '</div><h2 id="headline">' + localize('Escribime') + '</h2><a class="mail" href="mailto:'+email+'">'+email+' '+icon('out')+'</a><br><button class="cta copyemail">' + localize('Copiar email ') + icon('copy')+'</button>'+links);
+ $('.copyemail').onclick=async e=>{let b=e.currentTarget,done=false;try{await navigator.clipboard.writeText(email);done=true}catch(err){let r=document.createRange();r.selectNodeContents($('.mail'));let s=getSelection();s.removeAllRanges();s.addRange(r);try{done=document.execCommand('copy')}catch{}} b.innerText=done?localize('Email copiado'):localize('Seleccioná el email para copiar')}
 };
 
 function route(){

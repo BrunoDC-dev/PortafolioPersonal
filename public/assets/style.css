@@ -416,3 +416,18 @@ figcaption svg{color:var(--accent)}
   }
   @keyframes pass{from{opacity:.05}}
 }
+
+#language{font:inherit;font-size:.86em;letter-spacing:.05em;color:inherit;background:var(--base);border:none;padding:5px 0;cursor:pointer}
+#language:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#language:hover{color:var(--accent)}
+@media(max-width:560px){
+ header nav{gap:12px}
+ header .brand{font-size:15px}
+ header nav .contact .i{display:none}
+}
+@media(max-width:400px){
+ header nav{gap:9px;font-size:12px}
+ header .brand{font-size:14px}
+ header .brand #mark{display:none}
+ header nav a .i{display:none}
+}

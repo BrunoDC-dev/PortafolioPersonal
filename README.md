@@ -17,3 +17,7 @@ Ejecutá `npm run build` y después `npm run preview` para revisar la versión d
 - `index.html` contiene la portada, la presentación y el contacto.
 - `vuelo.html`, `anomalias.html`, `senas.html`, `pitch-dynamics.html` y `cropilot.html` contienen los proyectos.
 - `public/assets/` contiene las fuentes, los estilos, las partículas, el retrato y los diagramas interactivos. Vite copia estos recursos a `dist/assets/`.
+
+## Idiomas
+
+La visita inicial usa el idioma del navegador cuando es español, inglés o portugués y español en los demás casos. El selector conserva la elección durante la sesión. Los enlaces con `?lang=es`, `?lang=en` y `?lang=pt` abren una versión específica. Las traducciones en `public/assets/languages.js` usan el texto español original como clave. Las etapas de cada diagrama tienen el mismo orden en `casos.js` y `graph-languages.js`.
